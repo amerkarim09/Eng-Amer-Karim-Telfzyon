@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — تلفزيون | تلفزيون قديم في الصالون</title>
+<meta name="description" content="تلفزيون قديم في صالون بالليل: لف زرار القنوات وظبّط الهوائي. مشروع تفاعلي من Amer Karim.">
+<style>
+  :root{--ink:#f5efe3;--dim:#b8b1a2;--gold:#e7c47f;--line:#2a2f36}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#06080b;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+  header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(6,8,11,.85);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);border-color:var(--line)}
+  nav button.on{background:var(--gold);color:#1b1608;font-weight:700}
+  main{max-width:1040px;margin:0 auto;padding:22px 18px 70px}
+  section{display:none;animation:fade .35s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(26px,5vw,40px);margin:8px 0 4px;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 8px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:64ch}
+  .muted{color:var(--dim);font-size:14px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid #2a3038;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  #scene{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  #scene.turning{cursor:grabbing}
+  .hud{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(6,8,11,.74);border:1px solid #333a43;padding:4px 10px;border-radius:999px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:#1d232a;border:1px solid #39424c;color:var(--ink);padding:9px 15px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  button.act:hover{border-color:var(--gold);color:#fff}
+  button.act.primary{background:var(--gold);color:#1b1608;border-color:var(--gold);font-weight:700}
+  button.act:disabled{opacity:.45;cursor:not-allowed}
+  .list{list-style:none;padding:0;margin:12px 0 0}
+  .list li{border-bottom:1px solid var(--line);padding:9px 2px;display:flex;gap:12px;align-items:baseline}
+  .list .t{color:var(--dim);font-size:12px;min-width:58px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0f1317}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:var(--dim);font-size:13px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:86vw;background:#efe6d6;color:#191d22;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:560px){header.top{padding:10px 12px}nav button{padding:5px 9px;font-size:12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Eng Amer Karim<small>تلفزيون · صالون بالليل</small></div>
+  <nav>
+    <button data-go="s-tv" class="on">التلفزيون</button>
+    <button data-go="s-channels">القنوات</button>
+    <button data-go="s-log">السجل</button>
+    <button data-go="s-about">عن الموقع</button>
+  </nav>
+</header>
+<main>
+  <section id="s-tv" class="on">
+    <h1>تلفزيون</h1>
+    <p class="lead">تلفزيون قديم في صالون في نص الليل، ونوره هو اللي منوّر الأوضة. لفّ زرار القنوات بإيدك، وظبّط هوائي الأرنب فوقه عشان التشويش يقل.</p>
+    <div class="stage">
+      <canvas id="scene" width="1040" height="520" aria-label="تلفزيون قديم في صالون بالليل"></canvas>
+      <div class="hud">
+        <span id="hudCh">القناة: 1</span>
+        <span id="hudTune">الهوائي: 0%</span>
+        <span id="hudNoise">التشويش: عالي</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="act primary" id="btnNext">القناة اللي بعدها</button>
+      <button class="act" id="btnPrev">القناة اللي قبلها</button>
+      <button class="act" id="btnTune">ظبّط الهوائي</button>
+      <button class="act" id="btnSound">شغّل الصوت</button>
+    </div>
+    <p class="muted" id="hint">اسحب زرار القنوات (اللي على يمين الشاشة) يمين أو شمال. واسحب الهوائي فوق التلفزيون عشان الإشارة تتحسن.</p>
+  </section>
+  <section id="s-channels">
+    <h1>القنوات</h1>
+    <p class="lead">خمس قنوات، وكل واحدة فيها حاجة مختلفة. القناة اللي على الشاشة هي نفسها اللي في العدّاد.</p>
+    <div class="cards">
+      <div class="card"><h3>١ — نشرة الليل</h3><p>كارت إرسال، ووقت مكتوب، وصوت تكّة في الخلفية.</p></div>
+      <div class="card"><h3>٢ — فيلم قديم</h3><p>ظلّين بيتحركوا على حيطة، والمشهد ثابت مفيش فيه كلام.</p></div>
+      <div class="card"><h3>٣ — تشويش</h3><p>القناة اللي مش بتوصل. سودة وبيضاء وصوت زي المطرة.</p></div>
+      <div class="card"><h3>٤ — أغنية</h3><p>شرايط صوت بتطلع وتنزل مع النغمة.</p></div>
+      <div class="card"><h3>٥ — إغلاق</h3><p>ألوان الإرسال اللي كانت بتظهر آخر اليوم.</p></div>
+    </div>
+  </section>
+  <section id="s-log">
+    <h1>السجل</h1>
+    <p class="lead">كل تغيير قناة بيتكتب هنا بالوقت ورقم القناة. عدد السطور لازم يطابق عدد التغييرات.</p>
+    <p class="muted" id="logCount">سطور السجل: 0</p>
+    <ul class="list" id="logList"><li class="muted" id="logEmpty">لسه ما غيّرتش قناة.</li></ul>
+    <div class="row"><button class="act" id="btnWipe">امسح السجل</button></div>
+  </section>
+  <section id="s-about">
+    <h1>عن الموقع</h1>
+    <p class="lead">الموقع ده HTML و CSS و JavaScript بس، من غير مكتبات ومن غير صور. الصالون والتلفزيون والشاشة والنور كله مرسوم على canvas.</p>
+    <p class="muted">عمل: Eng Amer Karim.</p>
+    <div class="cards">
+      <div class="card"><h3>ليه تلفزيون؟</h3><p>لأن التلفزيون القديم كان بيسيب نور أزرق على الحيطة، وده كان آخر حاجة بتنوّر البيت قبل النوم.</p></div>
+      <div class="card"><h3>إزاي بيشتغل</h3><p>الزرار بيحسب قناة من زاوية إيدك، والهوائي بيحسب نسبة إشارة من مكان السحبة. التشويش = ١ − الإشارة.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>رقم القناة على الشاشة والعدّاد والسجل كلهم من نفس المتغير.</p></div>
+    </div>
+    <footer>Eng Amer Karim — تلفزيون. اتعمل بإيد، من غير صور ولا قوالب.</footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var channel=1, tune=0.15, log=[], soundOn=false;
+  var knobDrag=false, knobStartX=0, knobStartCh=1;
+  var antDrag=false, antAng=-0.5;
+  var AC=null, master=null, amb=null, noiseNode=null, noiseGain=null;
+  var cv=$('scene'), S=cv.getContext('2d'), t=0, motes=[], staticSeed=0;
+
+  function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove('on');},1600);}
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+
+  function resize(){
+    var w=cv.clientWidth||1040;
+    var h=Math.max(340,Math.min(560,Math.round(w*0.5)));
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    S.setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w; cv._h=h;
+    motes=[];
+    for(var i=0;i<16;i++)motes.push({x:Math.random(),y:Math.random(),v:0.0004+Math.random()*0.001,a:0.03+Math.random()*0.10});
+  }
+
+  function geo(){
+    var W=cv._w,H=cv._h;
+    var tvW=W*0.46, tvH=H*0.42;
+    return {W:W,H:H,
+      floorY:H*0.78,
+      tv:{x:W*0.46, y:H*0.60, w:tvW, h:tvH},
+      stand:{x:W*0.46, y:H*0.72, w:W*0.54, h:H*0.16},
+      knob:{x:W*0.46+tvW*0.40, y:H*0.60+tvH*0.18, r:Math.min(W*0.022,H*0.042)},
+      antBase:{x:W*0.46, y:H*0.60-tvH*0.5}
+    };
+  }
+
+  function rr2(x,y,w,h,r){S.beginPath();S.moveTo(x+r,y);S.arcTo(x+w,y,x+w,y+h,r);S.arcTo(x+w,y+h,x,y+h,r);S.arcTo(x,y+h,x,y,r);S.arcTo(x,y,x+w,y,r);S.closePath();}
+
+  function draw(){
+    var G=geo(), W=G.W, H=G.H; t+=0.016;
+
+    /* dark living room wall */
+    var wall=S.createLinearGradient(0,0,0,G.floorY);
+    wall.addColorStop(0,'#1a1c22');wall.addColorStop(0.6,'#22252c');wall.addColorStop(1,'#181a20');
+    S.fillStyle=wall;S.fillRect(0,0,W,G.floorY);
+
+    /* TV glow on the wall */
+    var tv=G.tv;
+    var gx=tv.x, gy=tv.y-tv.h*0.10;
+    var glow=S.createRadialGradient(gx,gy,10,gx,gy,H*1.0);
+    glow.addColorStop(0,'rgba(120,170,230,'+(0.30+tune*0.12).toFixed(3)+')');
+    glow.addColorStop(0.35,'rgba(90,140,200,.12)');
+    glow.addColorStop(1,'rgba(90,140,200,0)');
+    S.fillStyle=glow;S.fillRect(0,0,W,H);
+
+    /* sofa on the right */
+    var sfx=W*0.80;
+    var sf=S.createLinearGradient(sfx,0,W,0);
+    sf.addColorStop(0,'#3d2f45');sf.addColorStop(1,'#241c29');
+    S.fillStyle=sf;
+    rr2(sfx,H*0.52,W*0.22,H*0.30,10);S.fill();
+    S.fillStyle='rgba(255,255,255,.06)';
+    rr2(sfx+W*0.01,H*0.53,W*0.20,H*0.04,8);S.fill();
+
+    /* floor + rug */
+    var fl=S.createLinearGradient(0,G.floorY,0,H);
+    fl.addColorStop(0,'#3a2c1e');fl.addColorStop(1,'#1d150e');
+    S.fillStyle=fl;S.fillRect(0,G.floorY,W,H-G.floorY);
+    var rug=S.createLinearGradient(0,H*0.86,0,H);
+    rug.addColorStop(0,'#4a2b2b');rug.addColorStop(1,'#2c1717');
+    S.fillStyle=rug;
+    S.beginPath();
+    S.moveTo(W*0.12,H*0.86);S.lineTo(W*0.88,H*0.86);
+    S.lineTo(W*0.94,H*0.99);S.lineTo(W*0.06,H*0.99);
+    S.closePath();S.fill();
+    S.strokeStyle='rgba(230,210,170,.16)';S.lineWidth=2;S.stroke();
+
+    /* stand */
+    var st=G.stand;
+    var wood=S.createLinearGradient(0,st.y,0,st.y+st.h);
+    wood.addColorStop(0,'#6b4a2b');wood.addColorStop(1,'#33210f');
+    S.fillStyle=wood;
+    rr2(st.x-st.w/2,st.y,st.w,st.h,4);S.fill();
+    S.strokeStyle='rgba(20,12,6,.6)';S.lineWidth=1.4;S.stroke();
+    S.strokeStyle='rgba(20,12,6,.45)';
+    S.beginPath();S.moveTo(st.x-st.w/2,st.y+st.h*0.55);S.lineTo(st.x+st.w/2,st.y+st.h*0.55);S.stroke();
+
+    /* TV body */
+    var bodyX=tv.x-tv.w/2, bodyY=tv.y-tv.h/2;
+    S.fillStyle='rgba(0,0,0,.5)';
+    S.beginPath();S.ellipse(tv.x,st.y+st.h*0.98,tv.w*0.52,H*0.014,0,0,6.284);S.fill();
+    var bg=S.createLinearGradient(bodyX,bodyY,bodyX+tv.w,bodyY+tv.h);
+    bg.addColorStop(0,'#4a4a48');bg.addColorStop(0.4,'#33332f');bg.addColorStop(1,'#1d1d1a');
+    S.fillStyle=bg;
+    rr2(bodyX,bodyY,tv.w,tv.h,tv.w*0.05);S.fill();
+    S.strokeStyle='rgba(10,10,8,.8)';S.lineWidth=2;
+    rr2(bodyX,bodyY,tv.w,tv.h,tv.w*0.05);S.stroke();
+
+    /* screen */
+    var scrX=bodyX+tv.w*0.06, scrY=bodyY+tv.h*0.09;
+    var scrW=tv.w*0.68, scrH=tv.h*0.78;
+    S.save();
+    rr2(scrX,scrY,scrW,scrH,scrW*0.06);
+    S.clip();
+    drawChannel(scrX,scrY,scrW,scrH);
+    /* noise overlay depends on tuning */
+    var noise=1-tune;
+    if(noise>0.02){
+      for(var n=0;n<Math.round(120*noise);n++){
+        var nx=scrX+Math.random()*scrW, ny=scrY+Math.random()*scrH;
+        S.fillStyle='rgba(255,255,255,'+(0.06+Math.random()*0.18*noise).toFixed(3)+')';
+        S.fillRect(nx,ny,Math.random()*3+1,1.2);
+      }
+    }
+    /* scanlines + glass reflection */
+    S.fillStyle='rgba(0,0,0,.16)';
+    for(var sl=0;sl<scrH;sl+=3){ S.fillRect(scrX,scrY+sl,scrW,1.2); }
+    var refl=S.createLinearGradient(scrX,scrY,scrX+scrW,scrY+scrH);
+    refl.addColorStop(0,'rgba(255,255,255,.10)');
+    refl.addColorStop(0.4,'rgba(255,255,255,0)');
+    S.fillStyle=refl;S.fillRect(scrX,scrY,scrW,scrH);
+    S.restore();
+    /* screen frame */
+    S.strokeStyle='rgba(8,8,6,.9)';S.lineWidth=Math.max(3,W*0.006);
+    rr2(scrX,scrY,scrW,scrH,scrW*0.06);S.stroke();
+
+    /* speaker grille + knob area */
+    var spx=bodyX+tv.w*0.80, spy=bodyY+tv.h*0.16;
+    S.fillStyle='rgba(10,10,8,.55)';
+    rr2(spx,spy,tv.w*0.14,tv.h*0.52,4);S.fill();
+    for(var g=0;g<12;g++){
+      S.fillStyle='rgba(255,255,255,.05)';
+      S.fillRect(spx+3,spy+4+g*(tv.h*0.52/12),tv.w*0.14-6,1.6);
+    }
+    /* channel knob */
+    var k=G.knob;
+    S.fillStyle='#15150f';
+    S.beginPath();S.arc(k.x,k.y,k.r*1.2,0,6.284);S.fill();
+    var kg=S.createRadialGradient(k.x-k.r*0.4,k.y-k.r*0.4,k.r*0.1,k.x,k.y,k.r);
+    kg.addColorStop(0,'#e8e4d6');kg.addColorStop(0.7,'#b6b2a4');kg.addColorStop(1,'#6f6b60');
+    S.fillStyle=kg;
+    S.beginPath();S.arc(k.x,k.y,k.r,0,6.284);S.fill();
+    var ka=((channel-1)/5)*Math.PI*2 - Math.PI/2;
+    S.strokeStyle='#a03a30';S.lineWidth=Math.max(2,W*0.0035);S.lineCap='round';
+    S.beginPath();S.moveTo(k.x,k.y);
+    S.lineTo(k.x+Math.cos(ka)*k.r*0.8, k.y+Math.sin(ka)*k.r*0.8);S.stroke();
+
+    /* rabbit-ear antenna */
+    var ab=G.antBase;
+    [-1,1].forEach(function(sd,idx){
+      var ang=(sd<0? antAng : -Math.PI-antAng);
+      var len=tv.h*0.55;
+      var tipX=ab.x+Math.cos(ang)*len*sd*-1;
+      var tipY=ab.y+Math.sin(-Math.abs(ang))*len;
+      tipX=ab.x+sd*Math.abs(Math.cos(antAng))*len;
+      tipY=ab.y-Math.abs(Math.sin(antAng))*len;
+      S.strokeStyle='#b8bcc0';S.lineWidth=Math.max(2,W*0.0035);
+      S.beginPath();S.moveTo(ab.x,ab.y);S.lineTo(tipX,tipY);S.stroke();
+      S.fillStyle='#d8dcdf';
+      S.beginPath();S.arc(tipX,tipY,Math.max(2.4,W*0.005),0,6.284);S.fill();
+    });
+
+    /* dust motes in the TV light */
+    motes.forEach(function(m,idx){
+      m.y-=m.v; m.x+=Math.sin(t*0.5+idx)*0.0005;
+      if(m.y<-0.02){m.y=1;m.x=Math.random();}
+      S.beginPath();S.fillStyle='rgba(180,215,255,'+m.a.toFixed(3)+')';
+      S.arc(m.x*W,m.y*H,1.1,0,6.284);S.fill();
+    });
+
+    staticSeed+=1;
+    updateCounts();
+    requestAnimationFrame(draw);
+  }
+
+  /* ---------- what is on the screen ---------- */
+  function drawChannel(x,y,w,h){
+    var idx=channel;
+    if(idx===1){
+      /* test card */
+      var cols=['#d8d2c0','#c9b46a','#6aa6b4','#6ab47a','#b46a8a','#8a6ab4','#b4746a'];
+      for(var i=0;i<cols.length;i++){
+        S.fillStyle=cols[i];
+        S.fillRect(x+w*(i/cols.length), y, w/cols.length+1, h*0.62);
+      }
+      S.fillStyle='#101014';
+      S.fillRect(x,y+h*0.62,w,h*0.38);
+      S.fillStyle='#e8e2cf';
+      S.font='bold '+Math.max(11,w*0.055)+'px "Segoe UI",Tahoma,sans-serif';
+      S.textAlign='center';S.textBaseline='middle';
+      S.fillText('نشرة الليل', x+w/2, y+h*0.74);
+      S.font=Math.max(9,w*0.040)+'px "Segoe UI",Tahoma,sans-serif';
+      S.fillStyle='#b9b3a2';
+      S.fillText('قناة ١ · '+clock(), x+w/2, y+h*0.88);
+      /* circle */
+      S.strokeStyle='rgba(240,236,220,.75)';S.lineWidth=Math.max(1.5,w*0.006);
+      S.beginPath();S.arc(x+w/2,y+h*0.30,w*0.20,0,6.284);S.stroke();
+    } else if(idx===2){
+      /* old film: two silhouettes moving in front of a wall */
+      var bgf=S.createLinearGradient(0,y,0,y+h);
+      bgf.addColorStop(0,'#3a2f22');bgf.addColorStop(1,'#1a1410');
+      S.fillStyle=bgf;S.fillRect(x,y,w,h);
+      S.fillStyle='#0e0b08';
+      S.fillRect(x+w*0.10,y+h*0.18,w*0.80,h*0.62);
+      S.fillStyle='#241a12';
+      S.fillRect(x+w*0.14,y+h*0.22,w*0.30,h*0.34);
+      var sway=Math.sin(t*0.9)*w*0.02;
+      S.fillStyle='#080605';
+      /* figure 1 */
+      S.beginPath();
+      S.arc(x+w*0.36+sway,y+h*0.44,w*0.035,0,6.284);S.fill();
+      S.fillRect(x+w*0.345+sway,y+h*0.47,w*0.03,h*0.20);
+      /* figure 2 */
+      S.beginPath();
+      S.arc(x+w*0.58-sway,y+h*0.46,w*0.033,0,6.284);S.fill();
+      S.fillRect(x+w*0.565-sway,y+h*0.49,w*0.03,h*0.18);
+      /* vignette + scratches */
+      var vg=S.createRadialGradient(x+w/2,y+h/2,w*0.2,x+w/2,y+h/2,w*0.75);
+      vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.65)');
+      S.fillStyle=vg;S.fillRect(x,y,w,h);
+      S.strokeStyle='rgba(240,230,200,.18)';S.lineWidth=1;
+      S.beginPath();S.moveTo(x+w*(0.3+0.2*Math.sin(t*3)),y);S.lineTo(x+w*(0.3+0.2*Math.sin(t*3))+3,y+h);S.stroke();
+    } else if(idx===3){
+      /* pure static */
+      S.fillStyle='#0a0a0c';S.fillRect(x,y,w,h);
+      for(var s=0;s<260;s++){
+        var sx2=x+Math.random()*w, sy2=y+Math.random()*h;
+        var v=Math.random();
+        S.fillStyle='rgba(255,255,255,'+(0.05+v*0.35).toFixed(2)+')';
+        S.fillRect(sx2,sy2,Math.random()*4+1,1.6);
+      }
+    } else if(idx===4){
+      /* music: equalizer */
+      var bgg=S.createLinearGradient(0,y,0,y+h);
+      bgg.addColorStop(0,'#141b2a');bgg.addColorStop(1,'#0a0f18');
+      S.fillStyle=bgg;S.fillRect(x,y,w,h);
+      var bars=14;
+      for(var b=0;b<bars;b++){
+        var bh=(0.15+0.75*Math.abs(Math.sin(t*2.2+b*0.7)))*h*0.62;
+        var bx=x+w*0.06+b*(w*0.88/bars);
+        var bwd=w*0.88/bars*0.62;
+        var g2=S.createLinearGradient(0,y+h*0.80-bh,0,y+h*0.80);
+        g2.addColorStop(0,'#7fd6a8');g2.addColorStop(1,'#2f7f5a');
+        S.fillStyle=g2;
+        S.fillRect(bx,y+h*0.80-bh,bwd,bh);
+      }
+      S.fillStyle='#dfe8e2';
+      S.font=Math.max(9,w*0.040)+'px "Segoe UI",Tahoma,sans-serif';
+      S.textAlign='center';
+      S.fillText('قناة ٤ · أغنية', x+w/2, y+h*0.92);
+    } else {
+      /* colour bars + closing */
+      var bars2=['#b8b8b0','#b8b83a','#3ab8b8','#3ab83a','#b83ab8','#b83a3a','#3a3ab8'];
+      for(var q=0;q<bars2.length;q++){
+        S.fillStyle=bars2[q];
+        S.fillRect(x+w*(q/bars2.length), y, w/bars2.length+1, h);
+      }
+      S.fillStyle='rgba(6,6,8,.55)';
+      S.fillRect(x,y+h*0.60,w,h*0.40);
+      S.fillStyle='#f0ece0';
+      S.font='bold '+Math.max(10,w*0.050)+'px "Segoe UI",Tahoma,sans-serif';
+      S.textAlign='center';
+      S.fillText('إغلاق الإرسال', x+w/2, y+h*0.80);
+    }
+  }
+
+  /* ---------- numbers ---------- */
+  function updateCounts(){
+    var noise=1-tune;
+    $('hudCh').textContent='القناة: '+channel;
+    $('hudTune').textContent='الهوائي: '+Math.round(tune*100)+'%';
+    $('hudNoise').textContent='التشويش: '+(noise>0.6?'عالي':(noise>0.25?'متوسط':'واضح'));
+    $('logCount').textContent='سطور السجل: '+log.length;
+  }
+  function addLog(txt){ log.push({at:clock(),txt:txt}); renderLog(); }
+  function renderLog(){
+    var ul=$('logList'); ul.innerHTML='';
+    if(!log.length){
+      var li=document.createElement('li');li.className='muted';li.textContent='لسه ما غيّرتش قناة.';ul.appendChild(li);
+    }else{
+      log.slice().reverse().forEach(function(e){
+        var li=document.createElement('li');
+        var a=document.createElement('span');a.className='t';a.textContent=e.at;
+        var b=document.createElement('span');b.textContent=e.txt;
+        li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+      });
+    }
+    updateCounts();
+  }
+
+  function setChannel(n,quiet){
+    var v=((n-1)%5+5)%5+1;
+    if(v===channel && !quiet) return;
+    channel=v;
+    updateCounts();
+    if(!quiet){
+      addLog('قناة '+channel);
+      switchSound();
+      toast('قناة '+channel);
+    }
+  }
+
+  /* ---------- pointer: knob + antenna ---------- */
+  function pt(ev){
+    var r=cv.getBoundingClientRect();
+    return {x:(ev.clientX-r.left)*(cv._w/r.width), y:(ev.clientY-r.top)*(cv._h/r.height)};
+  }
+  cv.addEventListener('pointerdown',function(ev){
+    var G=geo(), p=pt(ev);
+    var dk=Math.hypot(p.x-G.knob.x,p.y-G.knob.y);
+    var da=Math.hypot(p.x-G.antBase.x,p.y-G.antBase.y);
+    if(dk<G.knob.r*1.8){ knobDrag=true; knobStartX=p.x; knobStartCh=channel; cv.classList.add('turning'); }
+    else if(da<G.tv.h*0.9){ antDrag=true; cv.classList.add('turning'); }
+    else return;
+    try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+    ev.preventDefault();
+  });
+  cv.addEventListener('pointermove',function(ev){
+    var p=pt(ev), G=geo();
+    if(knobDrag){
+      var steps=Math.round((p.x-knobStartX)/(G.W*0.045));
+      setChannel(knobStartCh+steps, true);
+    } else if(antDrag){
+      /* the further you pull the ear from the base, the better the signal */
+      var dist=Math.hypot(p.x-G.antBase.x,p.y-G.antBase.y);
+      tune=Math.max(0,Math.min(1,dist/(G.tv.h*0.95)));
+      antAng=Math.max(0.15,Math.min(1.25,Math.atan2(G.antBase.y-p.y,Math.abs(p.x-G.antBase.x))));
+      updateCounts();
+    } else return;
+    ev.preventDefault();
+  });
+  function stopDrag(){
+    if(knobDrag){ knobDrag=false; addLog('قناة '+channel); switchSound(); toast('قناة '+channel); }
+    if(antDrag){ antDrag=false; addLog('ظبطت الهوائي — '+Math.round(tune*100)+'% (قناة '+channel+')'); }
+    cv.classList.remove('turning');
+  }
+  cv.addEventListener('pointerup',stopDrag);
+  cv.addEventListener('pointercancel',stopDrag);
+  cv.addEventListener('pointerleave',stopDrag);
+
+  /* ---------- sound ---------- */
+  function ensureAudio(){
+    if(AC)return true;
+    var C=window.AudioContext||window.webkitAudioContext; if(!C)return false;
+    AC=new C(); master=AC.createGain(); master.gain.value=0.4; master.connect(AC.destination); return true;
+  }
+  function switchSound(){
+    if(!soundOn||!ensureAudio())return;
+    var now=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='square';o.frequency.setValueAtTime(320,now);
+    o.frequency.exponentialRampToValueAtTime(120,now+0.12);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.03,now+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+0.14);
+    o.connect(g);g.connect(master);o.start(now);o.stop(now+0.16);
+  }
+  function startNoise(){
+    if(!soundOn||!ensureAudio()||noiseNode)return;
+    var buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*0.5; }
+    var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+    var f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800;
+    noiseGain=AC.createGain(); noiseGain.gain.value=0.05*(1-tune);
+    src.connect(f);f.connect(noiseGain);noiseGain.connect(master);src.start();
+    noiseNode={src:src,f:f};
+  }
+  function stopNoise(){ if(!noiseNode)return; try{noiseNode.src.stop();}catch(e){} noiseNode=null; noiseGain=null; }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('section').forEach(function(s){s.classList.remove('on');});
+      b.classList.add('on');
+      var el=$(b.getAttribute('data-go')); if(el)el.classList.add('on');
+    });
+  });
+  $('btnNext').addEventListener('click',function(){ setChannel(channel+1); });
+  $('btnPrev').addEventListener('click',function(){ setChannel(channel-1); });
+  $('btnTune').addEventListener('click',function(){
+    tune=Math.min(1,tune+0.25);
+    if(noiseGain) noiseGain.gain.value=0.05*(1-tune);
+    addLog('ظبطت الهوائي — '+Math.round(tune*100)+'% (قناة '+channel+')');
+    updateCounts(); toast('الإشارة '+Math.round(tune*100)+'%');
+  });
+  $('btnWipe').addEventListener('click',function(){ log=[]; renderLog(); toast('السجل اتمسح'); });
+  $('btnSound').addEventListener('click',function(){
+    soundOn=!soundOn;
+    if(soundOn){ensureAudio();startNoise();this.textContent='اقفل الصوت';toast('الصوت شغّال');}
+    else{stopNoise();this.textContent='شغّل الصوت';toast('الصوت وقف');}
+  });
+
+  renderLog(); resize();
+  window.addEventListener('resize',resize);
+  draw();
+
+  window.__telfzyon={
+    state:function(){
+      var num=function(id){return +((($(id).textContent.match(/-?\d+/)||['0'])[0]));};
+      return {
+        channel:channel, hudCh:num('hudCh'),
+        tune:+tune.toFixed(3), hudTune:num('hudTune'),
+        noise:+(1-tune).toFixed(3), hudNoise:$('hudNoise').textContent,
+        logRows:$('logList').querySelectorAll('li').length,
+        logEntries:log.length, logCount:num('logCount')
+      };
+    }
+  };
+})();
+
+</script>
+</body>
+</html>

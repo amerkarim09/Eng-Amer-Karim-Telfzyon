@@ -308,30 +308,38 @@
       S.strokeStyle='rgba(240,236,220,.75)';S.lineWidth=Math.max(1.5,w*0.006);
       S.beginPath();S.arc(x+w/2,y+h*0.30,w*0.20,0,6.284);S.stroke();
     } else if(idx===2){
-      /* old film: two silhouettes moving in front of a wall */
+      /* old film: two silhouettes in a lit room */
       var bgf=S.createLinearGradient(0,y,0,y+h);
-      bgf.addColorStop(0,'#3a2f22');bgf.addColorStop(1,'#1a1410');
+      bgf.addColorStop(0,'#8d7a5c');bgf.addColorStop(0.55,'#6d5c42');bgf.addColorStop(1,'#40331f');
       S.fillStyle=bgf;S.fillRect(x,y,w,h);
-      S.fillStyle='#0e0b08';
-      S.fillRect(x+w*0.10,y+h*0.18,w*0.80,h*0.62);
-      S.fillStyle='#241a12';
-      S.fillRect(x+w*0.14,y+h*0.22,w*0.30,h*0.34);
+      /* a lit window on the back wall */
+      S.fillStyle='#cbb387';
+      S.fillRect(x+w*0.14,y+h*0.16,w*0.26,h*0.30);
+      S.strokeStyle='rgba(40,30,16,.7)';S.lineWidth=2;
+      S.strokeRect(x+w*0.14,y+h*0.16,w*0.26,h*0.30);
+      S.beginPath();S.moveTo(x+w*0.27,y+h*0.16);S.lineTo(x+w*0.27,y+h*0.46);S.stroke();
+      /* floor line */
+      S.fillStyle='#5a4a32';
+      S.fillRect(x,y+h*0.62,w,h*0.38);
+      /* two figures */
       var sway=Math.sin(t*0.9)*w*0.02;
-      S.fillStyle='#080605';
-      /* figure 1 */
+      S.fillStyle='#1b140d';
       S.beginPath();
-      S.arc(x+w*0.36+sway,y+h*0.44,w*0.035,0,6.284);S.fill();
-      S.fillRect(x+w*0.345+sway,y+h*0.47,w*0.03,h*0.20);
-      /* figure 2 */
+      S.arc(x+w*0.42+sway,y+h*0.42,w*0.036,0,6.284);S.fill();
+      S.fillRect(x+w*0.402+sway,y+h*0.46,w*0.036,h*0.24);
       S.beginPath();
-      S.arc(x+w*0.58-sway,y+h*0.46,w*0.033,0,6.284);S.fill();
-      S.fillRect(x+w*0.565-sway,y+h*0.49,w*0.03,h*0.18);
-      /* vignette + scratches */
-      var vg=S.createRadialGradient(x+w/2,y+h/2,w*0.2,x+w/2,y+h/2,w*0.75);
-      vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.65)');
+      S.arc(x+w*0.60-sway,y+h*0.44,w*0.034,0,6.284);S.fill();
+      S.fillRect(x+w*0.584-sway,y+h*0.48,w*0.034,h*0.22);
+      /* soft vignette + a scratch */
+      var vg=S.createRadialGradient(x+w/2,y+h/2,w*0.30,x+w/2,y+h/2,w*0.85);
+      vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');
       S.fillStyle=vg;S.fillRect(x,y,w,h);
-      S.strokeStyle='rgba(240,230,200,.18)';S.lineWidth=1;
+      S.strokeStyle='rgba(250,240,210,.22)';S.lineWidth=1;
       S.beginPath();S.moveTo(x+w*(0.3+0.2*Math.sin(t*3)),y);S.lineTo(x+w*(0.3+0.2*Math.sin(t*3))+3,y+h);S.stroke();
+      S.fillStyle='rgba(250,244,224,.85)';
+      S.font=Math.max(8,w*0.036)+'px "Segoe UI",Tahoma,sans-serif';
+      S.textAlign='center';
+      S.fillText('فيلم قديم · قناة ٢', x+w/2, y+h*0.94);
     } else if(idx===3){
       /* pure static */
       S.fillStyle='#0a0a0c';S.fillRect(x,y,w,h);
